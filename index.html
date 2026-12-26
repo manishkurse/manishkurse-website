@@ -819,14 +819,17 @@
       art: ART_PHOTOS,
     };
 
-    function renderPhotoGrid(galleryKey, colsClass) {
+    function renderPhotoGrid(galleryKey, colsClass, priority = false) {
       const list = PHOTO_GALLERIES[galleryKey] || [];
       return `
         <div class="grid ${colsClass} gap-2.5">
           ${list.map((p, idx) => `
             <button type="button" onclick="openLightbox('${galleryKey}', ${idx})" class="group relative overflow-hidden rounded-xl border border-dotted border-dottedBorder bg-[#EFEAE1] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">
               <div class="aspect-[4/3] w-full overflow-hidden">
-                <img src="${p.src}" alt="${p.caption}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <img src="${p.src.replace('photos/', 'photos/thumbs/').replace(/\.jpg$/i, '.webp')}"
+                  alt="${p.caption}" width="600" height="450" decoding="async"
+                  ${priority ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
               </div>
               <div class="px-2.5 py-1.5 bg-white/90 font-mono text-[10px] text-deskInk truncate">${p.caption}</div>
             </button>
@@ -1119,7 +1122,7 @@
                 </p>
               </div>
               <div class="max-w-[260px]">
-                ${renderPhotoGrid('meditation', 'grid-cols-1')}
+                ${renderPhotoGrid('meditation', 'grid-cols-1', true)}
               </div>
             </div>
             <div class="dotted-card p-4">
@@ -1175,7 +1178,7 @@
                 <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta mb-1">Baking, Cooking, Coffee</div>
                 <p class="text-[13px] leading-[1.65] text-mutedInk">I enjoy making homemade vegetarian pizzas in the Ooni, cooking Indian comfort food, and pulling morning espressos.</p>
               </div>
-              ${renderPhotoGrid('baking', 'grid-cols-2')}
+              ${renderPhotoGrid('baking', 'grid-cols-2', true)}
             </div>
             <div class="dotted-card p-4 space-y-3">
               <div>
