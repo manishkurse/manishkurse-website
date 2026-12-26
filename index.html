@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="exploring">
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=G-N61CT5LQ19"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N61CT5LQ19"></script>
   <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      gtag('config', 'G-N61CT5LQ19');
   </script>
   
   <meta charset="UTF-8" />
@@ -151,10 +152,27 @@
     }
 
     /* Full-screen Explore stage below sticky top bar */
+    html.exploring,
+    html.exploring body {
+      height: 100%;
+      height: 100dvh;
+      min-height: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
     .explore-stage {
-      height: calc(100vh - var(--nav-height));
-      height: calc(100dvh - var(--nav-height));
-      min-height: 480px;
+      flex: 1;
+      min-height: 0;
+      touch-action: pinch-zoom;
+    }
+    #sheet-body {
+      overscroll-behavior-y: contain;
+    }
+    @media (max-width: 767.98px) {
+      #drawer-top {
+        touch-action: pan-x pinch-zoom;
+        user-select: none;
+      }
     }
 
     /* Image-locked canvas centered inside full-bleed stage */
@@ -326,7 +344,10 @@
   <main id="view-explore" class="explore-stage relative w-full overflow-hidden select-none bg-[#1B110A]">
     <div id="desk-stage" class="relative w-full h-full overflow-hidden">
       <div id="desk-canvas">
-        <img id="desk-photo-el" src="images/desk-desktop.jpeg" alt="Manish Kurse's Cozy Studio Desk" fetchpriority="high" class="w-full h-full object-cover block pointer-events-none select-none" />
+        <picture class="block w-full h-full">
+          <source id="portrait-desk" media="(orientation: portrait)" srcset="images/desk-mobile.jpeg" />
+          <img id="desk-photo-el" src="images/desk-desktop.jpeg" alt="Manish Kurse's Cozy Studio Desk" fetchpriority="high" class="w-full h-full object-cover block pointer-events-none select-none" />
+        </picture>
 
         <!-- 6 Interactive Spatial Pins -->
         <button type="button" data-pin="craft" onclick="openSheet('craft')" class="studio-pin" style="top: 40%; left: 65%;" aria-label="Open Tinkering">
@@ -382,27 +403,29 @@
   <!-- Centered Floating Stationery Card Modal (Desktop) / Full-Height Sheet (Mobile) -->
   <div id="modal-shell" onclick="handleBackdropClick(event)" class="modal-shell" aria-hidden="true">
     <aside id="stationery-card" class="stationery-card dotted-paper" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-      <!-- Mobile Drawer Handle -->
-      <div class="md:hidden pt-2.5 pb-0.5 flex justify-center shrink-0 cursor-pointer" onclick="closeSheet()">
-        <div class="w-10 h-1 rounded-full bg-dottedBorder"></div>
-      </div>
+      <div id="drawer-top" class="shrink-0">
+        <!-- Mobile Drawer Handle -->
+        <div class="md:hidden pt-3 pb-2 flex justify-center shrink-0 cursor-pointer" onclick="closeSheet()">
+          <div class="w-10 h-1 rounded-full bg-dottedBorder"></div>
+        </div>
 
-      <!-- Quick Section Switcher Strip -->
-      <div class="px-3.5 sm:px-7 pt-3 pb-2.5 border-b border-dotted border-dottedBorder flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar shrink-0">
-        <button type="button" data-nav-key="about" onclick="openSheet('about')" class="journal-pill px-2 sm:px-2.5 py-1 rounded-full font-mono text-[10px] sm:text-[10.5px] whitespace-nowrap border border-dotted border-dottedBorder transition-colors">About</button>
-        <button type="button" data-nav-key="writing" onclick="openSheet('writing')" class="journal-pill px-2 sm:px-2.5 py-1 rounded-full font-mono text-[10px] sm:text-[10.5px] whitespace-nowrap border border-dotted border-dottedBorder transition-colors">Writing</button>
-        <button type="button" data-nav-key="projects" onclick="openSheet('projects')" class="journal-pill px-2 sm:px-2.5 py-1 rounded-full font-mono text-[10px] sm:text-[10.5px] whitespace-nowrap border border-dotted border-dottedBorder transition-colors">Projects</button>
-        <button type="button" data-nav-key="work" onclick="openSheet('work')" class="journal-pill px-2 sm:px-2.5 py-1 rounded-full font-mono text-[10px] sm:text-[10.5px] whitespace-nowrap border border-dotted border-dottedBorder transition-colors">Work</button>
-        <button type="button" data-nav-key="roam" onclick="openSheet('roam')" class="journal-pill px-2 sm:px-2.5 py-1 rounded-full font-mono text-[10px] sm:text-[10.5px] whitespace-nowrap border border-dotted border-dottedBorder transition-colors">Roam</button>
-        <button type="button" data-nav-key="craft" onclick="openSheet('craft')" class="journal-pill px-2 sm:px-2.5 py-1 rounded-full font-mono text-[10px] sm:text-[10.5px] whitespace-nowrap border border-dotted border-dottedBorder transition-colors">Tinkering</button>
-      </div>
+        <!-- Quick Section Switcher Strip -->
+        <div class="px-3.5 sm:px-7 pt-3 pb-2.5 border-b border-dotted border-dottedBorder flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+          <button type="button" data-nav-key="about" onclick="openSheet('about')" class="journal-pill px-2 sm:px-2.5 py-1 rounded-full font-mono text-[10px] sm:text-[10.5px] whitespace-nowrap border border-dotted border-dottedBorder transition-colors">About</button>
+          <button type="button" data-nav-key="writing" onclick="openSheet('writing')" class="journal-pill px-2 sm:px-2.5 py-1 rounded-full font-mono text-[10px] sm:text-[10.5px] whitespace-nowrap border border-dotted border-dottedBorder transition-colors">Writing</button>
+          <button type="button" data-nav-key="projects" onclick="openSheet('projects')" class="journal-pill px-2 sm:px-2.5 py-1 rounded-full font-mono text-[10px] sm:text-[10.5px] whitespace-nowrap border border-dotted border-dottedBorder transition-colors">Projects</button>
+          <button type="button" data-nav-key="work" onclick="openSheet('work')" class="journal-pill px-2 sm:px-2.5 py-1 rounded-full font-mono text-[10px] sm:text-[10.5px] whitespace-nowrap border border-dotted border-dottedBorder transition-colors">Work</button>
+          <button type="button" data-nav-key="roam" onclick="openSheet('roam')" class="journal-pill px-2 sm:px-2.5 py-1 rounded-full font-mono text-[10px] sm:text-[10.5px] whitespace-nowrap border border-dotted border-dottedBorder transition-colors">Roam</button>
+          <button type="button" data-nav-key="craft" onclick="openSheet('craft')" class="journal-pill px-2 sm:px-2.5 py-1 rounded-full font-mono text-[10px] sm:text-[10.5px] whitespace-nowrap border border-dotted border-dottedBorder transition-colors">Tinkering</button>
+        </div>
 
-      <!-- Card Header -->
-      <div class="px-5 sm:px-7 py-3.5 sm:py-4 border-b border-dotted border-dottedBorder flex items-center justify-between gap-4 shrink-0">
-        <h2 id="sheet-title" class="font-display text-[32px] sm:text-[36px] leading-tight text-deskInk"></h2>
-        <button type="button" onclick="closeSheet()" aria-label="Close card" class="w-9 h-9 rounded-full flex items-center justify-center border border-dotted border-dottedBorder text-mutedInk hover:text-deskInk hover:border-terracotta hover:bg-white transition-colors shrink-0">
-          <span class="text-xl leading-none">&times;</span>
-        </button>
+        <!-- Card Header -->
+        <div class="px-5 sm:px-7 py-3.5 sm:py-4 border-b border-dotted border-dottedBorder flex items-center justify-between gap-4 shrink-0">
+          <h2 id="sheet-title" class="font-display text-[32px] sm:text-[36px] leading-tight text-deskInk"></h2>
+          <button type="button" onclick="closeSheet()" aria-label="Close card" class="w-9 h-9 rounded-full flex items-center justify-center border border-dotted border-dottedBorder text-mutedInk hover:text-deskInk hover:border-terracotta hover:bg-white transition-colors shrink-0">
+            <span class="text-xl leading-none">&times;</span>
+          </button>
+        </div>
       </div>
 
       <!-- Scrollable Card Content -->
@@ -769,7 +792,6 @@
 
     const DESK_MEDIA = {
       mobile: {
-        src: 'images/desk-mobile.jpeg',
         aspect: 9 / 16,
         pins: {
           craft:    { top: 37, left: 77 },
@@ -781,7 +803,6 @@
         }
       },
       desktop: {
-        src: 'images/desk-desktop.jpeg',
         aspect: 16 / 9,
         pins: {
           craft:    { top: 40, left: 65 },
@@ -1189,7 +1210,8 @@
       }
     };
 
-    let activeMediaMode = null;
+    const portraitDesk = matchMedia(document.getElementById('portrait-desk').media);
+    portraitDesk.addEventListener('change', layoutDesk);
     let activeSectionKey = null;
 
     function layoutDesk() {
@@ -1202,13 +1224,7 @@
       const stageH = stage.clientHeight;
       if (!stageW || !stageH) return;
 
-      const mode = stageH > stageW ? 'mobile' : 'desktop';
-      const config = DESK_MEDIA[mode];
-
-      if (activeMediaMode !== mode) {
-        activeMediaMode = mode;
-        img.src = config.src;
-      }
+      const config = portraitDesk.matches ? DESK_MEDIA.mobile : DESK_MEDIA.desktop;
 
       const stageRatio = stageW / stageH;
       let canvasW, canvasH;
@@ -1255,6 +1271,7 @@
       const tabExplore = document.getElementById('tab-explore');
       const tabBrief = document.getElementById('tab-brief');
 
+      document.documentElement.classList.toggle('exploring', view !== 'brief');
       closeSheet(true);
       window.scrollTo({ top: 0, behavior: 'instant' });
 
@@ -1308,7 +1325,52 @@
       }
     }
 
+    // Keep vertical dragging separate from the scrolling content and horizontal tabs.
+    const drawer = document.getElementById('stationery-card');
+    const drawerTop = document.getElementById('drawer-top');
+    const desktopLayout = matchMedia('(min-width: 768px)');
+    let pull = null;
+
+    function resetPull() {
+      pull = null;
+      drawer.style.transition = '';
+      drawer.style.transform = '';
+    }
+
+    desktopLayout.addEventListener('change', resetPull);
+    drawerTop.addEventListener('touchstart', (event) => {
+      if (desktopLayout.matches || event.touches.length !== 1) return resetPull();
+      const touch = event.touches[0];
+      pull = { x: touch.clientX, y: touch.clientY, distance: 0 };
+    }, { passive: true });
+
+    drawerTop.addEventListener('touchmove', (event) => {
+      if (!pull) return;
+      const touch = event.touches[0];
+      const dy = touch.clientY - pull.y;
+      if (!pull.dragging) {
+        const dx = Math.abs(touch.clientX - pull.x);
+        if (Math.max(dx, Math.abs(dy)) < 6) return;
+        if (dy <= dx) return resetPull();
+        pull.dragging = true;
+        drawer.style.transition = 'none';
+      }
+      pull.distance = Math.max(0, dy);
+      drawer.style.transform = `translateY(${pull.distance}px)`;
+    }, { passive: true });
+
+    drawerTop.addEventListener('touchcancel', resetPull);
+    drawerTop.addEventListener('touchend', (event) => {
+      if (!pull?.dragging) return resetPull();
+      // Suppress the tap on the handle or tab after a drag.
+      if (event.cancelable) event.preventDefault();
+      const dismiss = pull.distance >= Math.min(90, drawer.offsetHeight * 0.15);
+      resetPull();
+      if (dismiss) closeSheet();
+    }, { passive: false });
+
     function closeSheet(skipHash) {
+      resetPull();
       closeLightbox();
       const wasOpen = Boolean(activeSectionKey);
       activeSectionKey = null;
