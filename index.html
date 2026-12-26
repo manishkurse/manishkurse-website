@@ -111,6 +111,20 @@
     }
 
     /* Brief view editorial rows (savar.ai-inspired rhythm on dotted parchment) */
+    .project-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      text-underline-offset: 3px;
+    }
+    .project-links a:hover, .project-links a:focus-visible {
+      text-decoration: underline;
+    }
+    @media (pointer: coarse) {
+      .project-links a { min-height: 44px; }
+    }
+
     .brief-row {
       display: flex;
       align-items: flex-start;
@@ -477,7 +491,7 @@
           Substack
         </a>
         <a href="https://github.com/manishkurse" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-mono border border-dotted border-dottedBorder text-deskInk bg-white/75 hover:border-terracotta hover:text-terracotta transition-colors">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          <svg id="github-icon" aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
           GitHub
         </a>
         <button type="button" onclick="copySummary()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-mono border border-dotted border-dottedBorder text-deskInk bg-white/75 hover:border-terracotta hover:text-terracotta transition-colors">
@@ -673,72 +687,7 @@
         <span class="text-[13px] text-mutedInk">· Weekend builds exploring agents, life systems, and playful ideas.</span>
       </div>
 
-      <div class="space-y-1">
-        <div class="brief-row">
-          <div class="brief-badge text-deskInk">
-            <span class="font-mono text-[10px] font-semibold">SC</span>
-          </div>
-          <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="font-serif text-[15.5px] font-semibold text-deskInk">Speech Coach</span>
-              <span class="brief-tag">AI</span>
-            </div>
-            <p class="text-[13.5px] text-mutedInk mt-0.5 leading-relaxed">An AI communication coach that records short practice reps and gives direct feedback on structure, language, and delivery.</p>
-          </div>
-        </div>
-
-        <a href="https://manishkurse.substack.com/p/beyond-the-doc-building-my-personal" target="_blank" rel="noopener" class="brief-row group">
-          <div class="brief-badge text-deskInk">
-            <span class="font-mono text-[10px] font-semibold">OS</span>
-          </div>
-          <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="font-serif text-[15.5px] font-semibold text-deskInk group-hover:text-terracotta transition-colors">2026 Life OS ↗</span>
-              <span class="brief-tag">Next.js · Firebase</span>
-            </div>
-            <p class="text-[13.5px] text-mutedInk mt-0.5 leading-relaxed">Personal OKR dashboard integrated with Withings &amp; Fitbit APIs to track fitness, reading, and habits.</p>
-          </div>
-        </a>
-
-        <a href="https://mahabharat-game.vercel.app/" target="_blank" rel="noopener" class="brief-row group">
-          <div class="brief-badge text-deskInk">
-            <span class="font-mono text-[10px] font-semibold">TC</span>
-          </div>
-          <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="font-serif text-[15.5px] font-semibold text-deskInk group-hover:text-terracotta transition-colors">Mahabharata Trump Cards ↗</span>
-              <span class="brief-tag">Card Game</span>
-            </div>
-            <p class="text-[13.5px] text-mutedInk mt-0.5 leading-relaxed">Built for fun for my daughter to play with the computer when I'm not around. Character pictures generated in Gemini Nano Banana.</p>
-          </div>
-        </a>
-
-        <a href="https://gita-explorer.vercel.app/" target="_blank" rel="noopener" class="brief-row group">
-          <div class="brief-badge text-deskInk">
-            <span class="font-mono text-[10px] font-semibold">BG</span>
-          </div>
-          <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="font-serif text-[15.5px] font-semibold text-deskInk group-hover:text-terracotta transition-colors">Bhagavad Gita Explorer ↗</span>
-              <span class="brief-tag">Reference</span>
-            </div>
-            <p class="text-[13.5px] text-mutedInk mt-0.5 leading-relaxed">A quiet little app for exploring the Bhagavad Gita, verse by verse, organized by chapter and theme.</p>
-          </div>
-        </a>
-
-        <a href="https://manishkurse.substack.com/p/my-year-with-personal-agents" target="_blank" rel="noopener" class="brief-row group">
-          <div class="brief-badge text-deskInk">
-            <span class="font-mono text-[10px] font-semibold">AI</span>
-          </div>
-          <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="font-serif text-[15.5px] font-semibold text-deskInk group-hover:text-terracotta transition-colors">Personal Multi-Agent Stack ↗</span>
-              <span class="brief-tag">Workflows</span>
-            </div>
-            <p class="text-[13.5px] text-mutedInk mt-0.5 leading-relaxed">Experiments with OpenClaw, Hermes Agent, and Meta Muse for personal use cases.</p>
-          </div>
-        </a>
-      </div>
+      <div id="brief-projects" class="space-y-1"></div>
     </div>
 
     <!-- BEYOND WORK -->
@@ -886,6 +835,76 @@
       `;
     }
 
+    const PROJECTS = [
+      {
+        name: "Speech Coach",
+        badge: "SC",
+        description: "An AI communication coach that records short practice reps and gives direct feedback on structure, language, and delivery.",
+        repo: "speech-coach"
+      },
+      {
+        name: "2026 Life OS",
+        badge: "OS",
+        description: "Personal OKR dashboard built with Next.js and Firebase. It uses the Withings and Fitbit APIs to track fitness alongside reading and habits.",
+        url: "https://manishkurse.substack.com/p/beyond-the-doc-building-my-personal",
+        action: "Read on Substack"
+      },
+      {
+        name: "Mahabharata Trump Cards",
+        badge: "TC",
+        description: "Built for fun for my daughter to play with the computer when I'm not around. I enjoyed generating the character pictures in Gemini Nano Banana.",
+        briefDescription: "Built for fun for my daughter to play with the computer when I'm not around. Character pictures generated in Gemini Nano Banana.",
+        url: "https://mahabharat-game.vercel.app/",
+        action: "Play game",
+        repo: "mahabharat-game"
+      },
+      {
+        name: "Bhagavad Gita Explorer",
+        badge: "BG",
+        description: "A quiet little app for exploring the Bhagavad Gita, verse by verse, organized by chapter and theme.",
+        url: "https://gita-explorer.vercel.app/",
+        action: "Open app",
+        repo: "gita-explorer"
+      },
+      {
+        name: "Personal Multi-Agent Stack",
+        badge: "AI",
+        description: "Experiments with OpenClaw, Hermes Agent, and Meta Muse for personal use cases.",
+        url: "https://manishkurse.substack.com/p/my-year-with-personal-agents",
+        action: "Read on Substack"
+      }
+    ];
+
+    function renderProject(project, brief) {
+      const { name, badge, description, briefDescription, url, action, repo } = project;
+      const links = [];
+      if (url) {
+        links.push(`<a href="${url}" target="_blank" rel="noopener" aria-label="${action} — ${name}" class="text-terracotta">${action} ↗</a>`);
+      }
+      if (repo) {
+        links.push(`<a href="https://github.com/manishkurse/${repo}" target="_blank" rel="noopener"
+          aria-label="GitHub repository for ${name}" class="${url ? 'text-mutedInk' : 'text-terracotta'}">
+          <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#github-icon"/></svg> GitHub ↗
+        </a>`);
+      }
+
+      return `
+        <article class="${brief ? 'brief-row' : 'dotted-card p-4'}">
+          ${brief ? `<div class="brief-badge text-deskInk font-mono text-[10px] font-semibold">${badge}</div>` : ''}
+          <div class="min-w-0 flex-1">
+            <h3 class="font-serif font-semibold text-deskInk ${brief ? 'text-[15.5px]' : 'text-[16px]'}">${name}</h3>
+            <p class="text-mutedInk leading-relaxed ${brief ? 'text-[13.5px] mt-0.5' : 'text-[12.5px] mt-1'}">
+              ${brief && briefDescription ? briefDescription : description}
+            </p>
+            <div class="project-links flex flex-wrap gap-x-5 text-[13px] font-medium mt-1 -mb-2">
+              ${links.join('')}
+            </div>
+          </div>
+        </article>`;
+    }
+
+    document.getElementById('brief-projects').innerHTML = PROJECTS.map(project => renderProject(project, true)).join('');
+
     const SHEET_CONTENT = {
       about: {
         title: 'About Me',
@@ -974,43 +993,7 @@
         title: 'Projects',
         html: `
           <p class="text-[13.5px]">Small builds on evenings and weekends to test new tools firsthand and bring playful ideas to life.</p>
-          <div class="space-y-3 pt-1">
-            <div class="dotted-card p-4">
-              <div class="flex justify-between items-baseline gap-2">
-                <strong class="font-serif text-[16px] text-deskInk">Speech Coach</strong>
-                <span class="font-mono text-[10px] text-terracotta shrink-0">AI</span>
-              </div>
-              <p class="text-[12.5px] text-mutedInk mt-1 leading-relaxed">An AI communication coach that records short practice reps and gives direct feedback on structure, language, and delivery.</p>
-            </div>
-            <a href="https://manishkurse.substack.com/p/beyond-the-doc-building-my-personal" target="_blank" rel="noopener" class="dotted-card block p-4">
-              <div class="flex justify-between items-baseline gap-2">
-                <strong class="font-serif text-[16px] text-deskInk">2026 Life OS</strong>
-                <span class="font-mono text-[10px] text-terracotta shrink-0">Next.js · Firebase · Substack ↗</span>
-              </div>
-              <p class="text-[12.5px] text-mutedInk mt-1">Personal OKR dashboard integrated with Withings &amp; Fitbit APIs to track fitness, reading, and habits.</p>
-            </a>
-            <a href="https://mahabharat-game.vercel.app/" target="_blank" rel="noopener" class="dotted-card block p-4">
-              <div class="flex justify-between items-baseline gap-2">
-                <strong class="font-serif text-[16px] text-deskInk">Mahabharata Trump Cards</strong>
-                <span class="font-mono text-[10px] text-terracotta shrink-0">Card Game · Play ↗</span>
-              </div>
-              <p class="text-[12.5px] text-mutedInk mt-1">Built for fun for my daughter to play with the computer when I'm not around. I enjoyed generating the character pictures in Gemini Nano Banana.</p>
-            </a>
-            <a href="https://gita-explorer.vercel.app/" target="_blank" rel="noopener" class="dotted-card block p-4">
-              <div class="flex justify-between items-baseline gap-2">
-                <strong class="font-serif text-[16px] text-deskInk">Bhagavad Gita Explorer</strong>
-                <span class="font-mono text-[10px] text-terracotta shrink-0">Reference · Open ↗</span>
-              </div>
-              <p class="text-[12.5px] text-mutedInk mt-1">A quiet little app for exploring the Bhagavad Gita, verse by verse, organized by chapter and theme.</p>
-            </a>
-            <a href="https://manishkurse.substack.com/p/my-year-with-personal-agents" target="_blank" rel="noopener" class="dotted-card block p-4">
-              <div class="flex justify-between items-baseline gap-2">
-                <strong class="font-serif text-[16px] text-deskInk">Personal Multi-Agent Stack</strong>
-                <span class="font-mono text-[10px] text-terracotta shrink-0">Workflows · Substack ↗</span>
-              </div>
-              <p class="text-[12.5px] text-mutedInk mt-1">Experiments with OpenClaw, Hermes Agent, and Meta Muse for personal use cases.</p>
-            </a>
-          </div>
+          <div class="space-y-3 pt-1">${PROJECTS.map(project => renderProject(project, false)).join('')}</div>
         `
       },
       work: {
