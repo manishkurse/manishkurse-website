@@ -1,0 +1,34 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+_site/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs & caches
+*.log
+.cache/
+.parcel-cache/
+.turbo/
+
+# Editor directories
+.vscode/
+.idea/
+
+# Local image backups
+images/*-old.*
+images/*_old.*
+

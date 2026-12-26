@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manish Kurse</title>
+  <meta name="description" content="Manish Kurse — Product leader building accurate, trustworthy agentic systems." />
+  <meta property="og:title" content="Manish Kurse" />
+  <meta property="og:description" content="Product leader building accurate, trustworthy agentic systems." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://manishkurse.com/" />
+  <meta property="og:image" content="https://manishkurse.com/images/desk-desktop.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Manish Kurse" />
+  <meta name="twitter:description" content="Product leader building accurate, trustworthy agentic systems." />
+  <meta name="twitter:image" content="https://manishkurse.com/images/desk-desktop.jpeg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232C241E'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23E08A5E'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Instrument Serif, Lora, IBM Plex Mono, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Lora', '"Instrument Serif"', 'Georgia', 'serif'],
+            display: ['"Instrument Serif"', 'Lora', 'Georgia', 'serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            parchment: '#FAF7F2',
+            deskInk: '#2C241E',
+            mutedInk: '#6E5D4F',
+            dottedBorder: '#C8B8A6',
+            terracotta: '#A65D3B',
+            walnut: '#2B1D14',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-parchment: #FAF7F2;
+      --ink: #2C241E;
+      --ink-muted: #6E5D4F;
+      --dot-border: #C8B8A6;
+      --accent: #A65D3B;
+      --paper-dot: #DFD5C7;
+      --nav-height: 53px;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      background-color: var(--bg-parchment);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Dotted paper canvas */
+    .dotted-paper {
+      background-color: var(--bg-parchment);
+      background-image: radial-gradient(var(--paper-dot) 1.05px, transparent 1.05px);
+      background-size: 20px 20px;
+      color: var(--ink);
+    }
+
+    /* Dotted-line cards and dividers */
+    .dotted-card {
+      border: 1.5px dotted var(--dot-border);
+      background-color: rgba(255, 255, 255, 0.72);
+      border-radius: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    a.dotted-card:hover,
+    a.dotted-card:focus-visible,
+    button.dotted-card:hover,
+    button.dotted-card:focus-visible {
+      border-color: var(--accent);
+      background-color: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 10px 28px rgba(44, 36, 30, 0.08);
+      transform: translateY(-2px);
+      outline: none;
+    }
+    .dotted-divider {
+      border-top: 1.5px dotted var(--dot-border);
+    }
+
+    /* Brief view editorial rows (savar.ai-inspired rhythm on dotted parchment) */
+    .brief-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 10px 12px;
+      margin: 0 -12px;
+      border-radius: 12px;
+      transition: background-color 0.18s ease;
+    }
+    .brief-row:hover {
+      background-color: rgba(255, 255, 255, 0.72);
+    }
+    .brief-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px dotted var(--dot-border);
+      background-color: rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .brief-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px dotted var(--dot-border);
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      background: rgba(255, 255, 255, 0.75);
+    }
+    .brief-tag-featured {
+      border-color: rgba(166, 93, 59, 0.5);
+      color: var(--accent);
+      background: rgba(166, 93, 59, 0.08);
+    }
+
+    /* Full-screen Explore stage below sticky top bar */
+    .explore-stage {
+      height: calc(100vh - var(--nav-height));
+      height: calc(100dvh - var(--nav-height));
+      min-height: 480px;
+    }
+
+    /* Image-locked canvas centered inside full-bleed stage */
+    #desk-canvas {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Option 4: Centered Floating Stationery Card (Desktop) + 92% Rounded-Top Drawer (Mobile) */
+    .modal-shell {
+      position: fixed;
+      inset: var(--nav-height) 0 0 0;
+      z-index: 40;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(27, 17, 10, 0.42);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+    }
+    .modal-shell.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .stationery-card {
+      width: 100%;
+      height: 92%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 24px 24px 0 0;
+      border-top: 1.5px dotted var(--dot-border);
+      box-shadow: 0 -18px 48px rgba(20, 13, 8, 0.32);
+      transform: translateY(100%);
+      opacity: 1;
+      transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
+    }
+    .modal-shell.is-open .stationery-card {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (min-width: 768px) {
+      .modal-shell {
+        align-items: center;
+        padding: 28px 24px;
+      }
+      .stationery-card {
+        width: min(86vw, 780px);
+        height: auto;
+        min-height: 520px;
+        max-height: calc(100dvh - var(--nav-height) - 56px);
+        border-radius: 24px;
+        border: 1.5px dotted var(--dot-border);
+        box-shadow:
+          0 28px 80px rgba(20, 13, 8, 0.42),
+          0 0 0 1px rgba(255, 255, 255, 0.45) inset;
+        transform: translateY(12px) scale(0.96);
+        opacity: 0;
+      }
+      .modal-shell.is-open .stationery-card {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* Hide scrollbar on horizontal section pill bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Translucent glass studio hotspot pins */
+    @keyframes pinPulse {
+      0% { transform: scale(1); opacity: 0.7; }
+      70% { transform: scale(2.15); opacity: 0; }
+      100% { transform: scale(2.15); opacity: 0; }
+    }
+    .studio-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px 3px 7px;
+      border-radius: 999px;
+      background: rgba(24, 18, 13, 0.42);
+      border: 1px solid rgba(250, 247, 242, 0.34);
+      color: #FAF7F2;
+      box-shadow: 0 4px 14px rgba(18, 12, 8, 0.24);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .studio-pin:hover,
+    .studio-pin:active,
+    .studio-pin:focus-visible {
+      transform: translate(-50%, -50%) scale(1.06);
+      border-color: rgba(250, 247, 242, 0.85);
+      background: rgba(24, 18, 13, 0.72);
+      outline: none;
+    }
+    .studio-pin.is-active {
+      background: rgba(44, 36, 30, 0.88);
+      border-color: #E08A5E;
+      box-shadow: 0 0 0 2px rgba(224, 138, 94, 0.28), 0 6px 18px rgba(18, 12, 8, 0.35);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+    @media (min-width: 768px) {
+      .studio-pin {
+        gap: 6px;
+        padding: 4px 11px 4px 9px;
+      }
+    }
+    .studio-pin-dot {
+      position: relative;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #E08A5E;
+      flex-shrink: 0;
+    }
+    .studio-pin-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #E08A5E;
+      animation: pinPulse 2.4s ease-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col dotted-paper">
+
+  <!-- ============================================================
+       STICKY TOP NAVIGATION BAR: [ Explore | Brief ]
+       ============================================================ -->
+  <nav id="top-nav" class="sticky top-0 z-50 h-[53px] px-4 sm:px-6 flex items-center justify-between bg-[#FAF7F2]/95 backdrop-blur-md border-b border-dotted border-dottedBorder shrink-0" aria-label="Primary View Switcher">
+    <a href="#" onclick="setView('explore'); return false;" class="font-display text-[22px] sm:text-[24px] leading-none text-deskInk tracking-tight hover:text-terracotta transition-colors">
+      Manish Kurse
+    </a>
+    <div class="inline-flex items-center p-0.5 rounded-full bg-[#E5DBCC] border border-deskInk/15 shadow-inner" role="tablist" aria-label="Explore or Brief Mode">
+      <button id="tab-explore" type="button" onclick="setView('explore')" role="tab" aria-selected="true" class="px-3.5 py-1 rounded-full text-[11px] font-mono font-semibold tracking-wide transition-all">
+        Explore
+      </button>
+      <button id="tab-brief" type="button" onclick="setView('brief')" role="tab" aria-selected="false" class="px-3.5 py-1 rounded-full text-[11px] font-mono font-semibold tracking-wide transition-all">
+        Brief
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       1. EXPLORE VIEW: FULL-BLEED DESK + CENTERED STATIONERY MODAL
+       ============================================================ -->
+  <main id="view-explore" class="explore-stage relative w-full overflow-hidden select-none bg-[#1B110A]">
+    <div id="desk-stage" class="relative w-full h-full overflow-hidden">
+      <div id="desk-canvas">
+        <img id="desk-photo-el" src="images/desk-desktop.jpeg" alt="Manish Kurse's Cozy Studio Desk" fetchpriority="high" class="w-full h-full object-cover block pointer-events-none select-none" />
+
+        <!-- 6 Interactive Spatial Pins -->
+        <button type="button" data-pin="craft" onclick="openSheet('craft')" class="studio-pin" style="top: 40%; left: 65%;" aria-label="Open Tinkering">
+          <span class="studio-pin-dot"></span>
+          <span class="font-serif text-[12px] md:text-[13px] font-medium whitespace-nowrap">Tinkering</span>
+        </button>
+
+        <button type="button" data-pin="roam" onclick="openSheet('roam')" class="studio-pin" style="top: 50%; left: 45%;" aria-label="Open Roam and Breathe">
+          <span class="studio-pin-dot"></span>
+          <span class="font-serif text-[12px] md:text-[13px] font-medium whitespace-nowrap">Roam &amp; Breathe</span>
+        </button>
+
+        <button type="button" data-pin="about" onclick="openSheet('about')" class="studio-pin" style="top: 75%; left: 15%;" aria-label="Open About Me">
+          <span class="studio-pin-dot"></span>
+          <span class="font-serif text-[12px] md:text-[13px] font-medium whitespace-nowrap">About Me</span>
+        </button>
+
+        <button type="button" data-pin="work" onclick="openSheet('work')" class="studio-pin" style="top: 57%; left: 82%;" aria-label="Open Work and Career">
+          <span class="studio-pin-dot"></span>
+          <span class="font-serif text-[12px] md:text-[13px] font-medium whitespace-nowrap">Work &amp; Career</span>
+        </button>
+
+        <button type="button" data-pin="writing" onclick="openSheet('writing')" class="studio-pin" style="top: 84%; left: 34%;" aria-label="Open Writing">
+          <span class="studio-pin-dot"></span>
+          <span class="font-serif text-[12px] md:text-[13px] font-medium whitespace-nowrap">Writing</span>
+        </button>
+
+        <button type="button" data-pin="projects" onclick="openSheet('projects')" class="studio-pin" style="top: 88%; left: 62%;" aria-label="Open Projects">
+          <span class="studio-pin-dot"></span>
+          <span class="font-serif text-[12px] md:text-[13px] font-medium whitespace-nowrap">Projects</span>
+        </button>
+      </div>
+
+      <!-- Subtle top & bottom gradient scrims for readability -->
+      <div class="absolute inset-0 pointer-events-none z-10" style="background: linear-gradient(to bottom, rgba(18, 13, 9, 0.58) 0%, rgba(18, 13, 9, 0.06) 24%, rgba(18, 13, 9, 0.04) 76%, rgba(18, 13, 9, 0.52) 100%);"></div>
+
+      <!-- Floating Identity Tag -->
+      <div class="absolute top-3.5 left-4 sm:left-6 right-4 z-10 pointer-events-none">
+        <p class="font-serif italic text-[14px] sm:text-[16px] text-[#FAF6F0]" style="text-shadow: 0 1px 10px rgba(0, 0, 0, 0.78);">
+          Building accurate, trustworthy agentic systems
+        </p>
+      </div>
+
+      <!-- Bottom interaction hint pill -->
+      <div id="desk-hint" class="absolute inset-x-0 bottom-5 z-10 flex justify-center px-5 pointer-events-none transition-opacity duration-200">
+        <span class="px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.16em] text-[#F5EBE0] bg-[#1F1711]/72 border border-dotted border-white/25 backdrop-blur-sm">
+          <span class="hidden sm:inline">Click</span><span class="sm:hidden">Tap</span> any pin on the desk to open
+        </span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Centered Floating Stationery Card Modal (Desktop) / Full-Height Sheet (Mobile) -->
+  <div id="modal-shell" onclick="handleBackdropClick(event)" class="modal-shell" aria-hidden="true">
+    <aside id="stationery-card" class="stationery-card dotted-paper" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <!-- Mobile Drawer Handle -->
+      <div class="md:hidden pt-2.5 pb-0.5 flex justify-center shrink-0 cursor-pointer" onclick="closeSheet()">
+        <div class="w-10 h-1 rounded-full bg-dottedBorder"></div>
+      </div>
+
+      <!-- Quick Section Switcher Strip -->
+      <div class="px-3.5 sm:px-7 pt-3 pb-2.5 border-b border-dotted border-dottedBorder flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+        <button type="button" data-nav-key="about" onclick="openSheet('about')" class="journal-pill px-2 sm:px-2.5 py-1 rounded-full font-mono text-[10px] sm:text-[10.5px] whitespace-nowrap border border-dotted border-dottedBorder transition-colors">About</button>
+        <button type="button" data-nav-key="writing" onclick="openSheet('writing')" class="journal-pill px-2 sm:px-2.5 py-1 rounded-full font-mono text-[10px] sm:text-[10.5px] whitespace-nowrap border border-dotted border-dottedBorder transition-colors">Writing</button>
+        <button type="button" data-nav-key="projects" onclick="openSheet('projects')" class="journal-pill px-2 sm:px-2.5 py-1 rounded-full font-mono text-[10px] sm:text-[10.5px] whitespace-nowrap border border-dotted border-dottedBorder transition-colors">Projects</button>
+        <button type="button" data-nav-key="work" onclick="openSheet('work')" class="journal-pill px-2 sm:px-2.5 py-1 rounded-full font-mono text-[10px] sm:text-[10.5px] whitespace-nowrap border border-dotted border-dottedBorder transition-colors">Work</button>
+        <button type="button" data-nav-key="roam" onclick="openSheet('roam')" class="journal-pill px-2 sm:px-2.5 py-1 rounded-full font-mono text-[10px] sm:text-[10.5px] whitespace-nowrap border border-dotted border-dottedBorder transition-colors">Roam</button>
+        <button type="button" data-nav-key="craft" onclick="openSheet('craft')" class="journal-pill px-2 sm:px-2.5 py-1 rounded-full font-mono text-[10px] sm:text-[10.5px] whitespace-nowrap border border-dotted border-dottedBorder transition-colors">Tinkering</button>
+      </div>
+
+      <!-- Card Header -->
+      <div class="px-5 sm:px-7 py-3.5 sm:py-4 border-b border-dotted border-dottedBorder flex items-center justify-between gap-4 shrink-0">
+        <h2 id="sheet-title" class="font-display text-[32px] sm:text-[36px] leading-tight text-deskInk"></h2>
+        <button type="button" onclick="closeSheet()" aria-label="Close card" class="w-9 h-9 rounded-full flex items-center justify-center border border-dotted border-dottedBorder text-mutedInk hover:text-deskInk hover:border-terracotta hover:bg-white transition-colors shrink-0">
+          <span class="text-xl leading-none">&times;</span>
+        </button>
+      </div>
+
+      <!-- Scrollable Card Content -->
+      <div id="sheet-body" class="flex-1 px-5 sm:px-7 py-5 sm:py-6 overflow-y-auto space-y-4 text-[14px] leading-relaxed text-mutedInk"></div>
+
+      <!-- Subtle Footer -->
+      <div class="px-5 sm:px-7 py-3 border-t border-dotted border-dottedBorder flex items-center justify-between shrink-0 bg-[#FAF7F2]/85">
+        <button type="button" onclick="closeSheet()" class="font-mono text-[11px] text-mutedInk hover:text-deskInk transition-colors">
+          ← Back to Desk
+        </button>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="stepSheet(-1)" aria-label="Previous section" class="px-2.5 py-1 rounded-full font-mono text-[10.5px] border border-dotted border-dottedBorder text-mutedInk hover:text-deskInk hover:border-terracotta transition-colors">
+            ‹ Prev
+          </button>
+          <button type="button" onclick="stepSheet(1)" aria-label="Next section" class="px-2.5 py-1 rounded-full font-mono text-[10.5px] border border-dotted border-dottedBorder text-mutedInk hover:text-deskInk hover:border-terracotta transition-colors">
+            Next ›
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ============================================================
+       2. BRIEF VIEW (savar.ai-inspired minimalist editorial profile)
+       ============================================================ -->
+  <section id="view-brief" class="hidden flex-1 w-full px-5 sm:px-7 py-10 sm:py-14 pb-20 max-w-[680px] mx-auto">
+
+    <!-- Hero & Quick Links -->
+    <header class="space-y-5 pb-10">
+      <div>
+        <h1 class="font-display text-[42px] sm:text-[48px] leading-[1.05] text-deskInk tracking-tight">Manish Kurse</h1>
+        <p class="font-mono text-[11.5px] text-mutedInk mt-1.5">Bay Area, CA</p>
+      </div>
+
+      <p class="font-serif text-[16px] sm:text-[17px] leading-[1.68] text-deskInk">
+        Product leader at <a href="https://stripe.com" target="_blank" rel="noopener" class="underline decoration-dotted underline-offset-4 hover:text-terracotta transition-colors"><strong>Stripe</strong></a>, building <strong>accurate, trustworthy agentic applications</strong> for critical user problems. 14 years of industry experience, 11 building <strong>ML and AI systems</strong> across domains—previously at Expedia, Google, and Boston Scientific.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-2 pt-0.5">
+        <a href="https://www.linkedin.com/in/manishkurse" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-mono border border-dotted border-dottedBorder text-deskInk bg-white/75 hover:border-terracotta hover:text-terracotta transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://manishkurse.substack.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-mono border border-dotted border-dottedBorder text-deskInk bg-white/75 hover:border-terracotta hover:text-terracotta transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 10h16M4 15l8 5 8-5"/></svg>
+          Substack
+        </a>
+        <a href="https://github.com/manishkurse" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-mono border border-dotted border-dottedBorder text-deskInk bg-white/75 hover:border-terracotta hover:text-terracotta transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          GitHub
+        </a>
+        <button type="button" onclick="copySummary()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-mono border border-dotted border-dottedBorder text-deskInk bg-white/75 hover:border-terracotta hover:text-terracotta transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy Bio
+        </button>
+        <button type="button" onclick="setView('explore')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-mono bg-deskInk text-parchment hover:opacity-90 transition-opacity">
+          ← Studio Desk
+        </button>
+      </div>
+    </header>
+
+    <!-- WORK -->
+    <div class="dotted-divider py-8 space-y-3">
+      <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 mb-2">
+        <h2 class="font-mono text-[12.5px] font-semibold uppercase tracking-[0.14em] text-deskInk">Work</h2>
+        <span class="text-[13px] text-mutedInk">· 14 years across AI, search, cloud, ads, and medical devices.</span>
+      </div>
+
+      <div class="space-y-1">
+        <div class="brief-row">
+          <div class="brief-badge text-deskInk font-serif font-semibold text-[15px]">S</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-serif text-[15.5px] font-semibold text-deskInk">Stripe</span>
+              <span class="brief-tag brief-tag-featured">2024–Now</span>
+            </div>
+            <p class="text-[13.5px] text-mutedInk mt-0.5 leading-relaxed">
+              <strong>Staff PM, Growth &amp; Applied AI.</strong> Shipped an MCP/CLI implementation planner, AI coding agent steering, and onboarding evals (<a href="https://stripe.dev/evals" target="_blank" rel="noopener" class="underline decoration-dotted underline-offset-4 text-terracotta">stripe.dev/evals</a> · <a href="https://stripe.dev/blog/stripe-integration-evals-methodology" target="_blank" rel="noopener" class="underline decoration-dotted underline-offset-4 text-terracotta">methodology blog ↗</a> · <a href="https://www.youtube.com/watch?v=LIf-tcDqpqg&t=17s" target="_blank" rel="noopener" class="underline decoration-dotted underline-offset-4 text-terracotta">watch interview ↗</a>); earlier drove $6M+ savings in LLM supportability reviews.
+            </p>
+          </div>
+        </div>
+
+        <div class="brief-row">
+          <div class="brief-badge text-deskInk font-serif font-semibold text-[15px]">E</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-serif text-[15.5px] font-semibold text-deskInk">Expedia Group</span>
+              <span class="brief-tag">2023–2024</span>
+            </div>
+            <p class="text-[13.5px] text-mutedInk mt-0.5 leading-relaxed">
+              <strong>Director of PM, Search Experience.</strong> Owned hotel &amp; vacation rental search across Expedia, Hotels.com, and Vrbo ($20M+ incremental ARR in 12 months); managed 5 senior PMs.
+            </p>
+          </div>
+        </div>
+
+        <div class="brief-row">
+          <div class="brief-badge text-deskInk font-serif font-semibold text-[15px]">G</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-serif text-[15.5px] font-semibold text-deskInk">Google</span>
+              <span class="brief-tag">2015–2023</span>
+            </div>
+            <p class="text-[13.5px] text-mutedInk mt-0.5 leading-relaxed">
+              <strong>L6 Senior PM, Google Ads</strong> (scaled ML new customer acquisition to $1B+ ARR; YouTube Shorts ads ML) &amp; <strong>PM, Cloud AI</strong> (launched Vertex demand forecasting, $10M+ enterprise revenue).
+            </p>
+          </div>
+        </div>
+
+        <!-- Expandable earlier roles -->
+        <div id="brief-work-more" class="hidden space-y-1">
+          <div class="brief-row">
+            <div class="brief-badge text-mutedInk font-serif font-semibold text-[14px]">G</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-serif text-[15px] font-semibold text-deskInk">Google Cloud &amp; Workspace</span>
+                <span class="brief-tag">2015–2019</span>
+              </div>
+              <p class="text-[13.5px] text-mutedInk mt-0.5 leading-relaxed">
+                <strong>ML Solutions Consultant</strong> (Cloud Professional Services, 2017–2019) &amp; <strong>Data Scientist</strong> (Google Workspace marketing ML, 2015–2017).
+              </p>
+            </div>
+          </div>
+
+          <div class="brief-row">
+            <div class="brief-badge text-mutedInk font-mono font-semibold text-[11px]">BS</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-serif text-[15px] font-semibold text-deskInk">Boston Scientific Neuromodulation</span>
+                <span class="brief-tag">2012–2015</span>
+              </div>
+              <p class="text-[13.5px] text-mutedInk mt-0.5 leading-relaxed">
+                <strong>Senior Biomedical Engineer, R&amp;D.</strong> Launched two ImageReady MRI-conditional spinal cord stimulation systems; led GLP preclinical &amp; RF testing for FDA approval.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="brief-work-toggle" type="button" onclick="toggleBriefWork()" class="w-full py-1.5 rounded-lg border border-dotted border-dottedBorder text-[11px] font-mono text-mutedInk hover:text-deskInk hover:border-terracotta hover:bg-white/70 transition-colors flex items-center justify-center gap-1.5">
+        <span id="brief-work-toggle-label">Show earlier roles</span>
+        <span id="brief-work-chevron" class="transition-transform duration-200">⌄</span>
+      </button>
+    </div>
+
+    <!-- WRITING -->
+    <div class="dotted-divider py-8 space-y-3">
+      <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 mb-2">
+        <h2 class="font-mono text-[12.5px] font-semibold uppercase tracking-[0.14em] text-deskInk">Writing</h2>
+        <span class="text-[13px] text-mutedInk">· Essays on AI systems, product craft, and personal agents.</span>
+      </div>
+
+      <div class="space-y-1">
+        <a href="https://manishkurse.substack.com/p/my-year-with-personal-agents" target="_blank" rel="noopener" class="brief-row group">
+          <div class="brief-badge text-mutedInk">
+            <span class="font-mono text-[11px]">01</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-serif text-[15.5px] font-semibold text-deskInk group-hover:text-terracotta transition-colors">My year with personal agents</span>
+              <span class="brief-tag">Dec 2026</span>
+            </div>
+            <p class="text-[13.5px] text-mutedInk mt-0.5 leading-relaxed">After months of self-hosting OpenClaw and Hermes agents, moving to Muse—and what could make personal agents sticky.</p>
+          </div>
+        </a>
+
+        <a href="https://manishkurse.substack.com/p/the-pm-role-has-not-changed-but-also" target="_blank" rel="noopener" class="brief-row group">
+          <div class="brief-badge text-mutedInk">
+            <span class="font-mono text-[11px]">02</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-serif text-[15.5px] font-semibold text-deskInk group-hover:text-terracotta transition-colors">The PM role has not changed, but also has</span>
+              <span class="brief-tag">Sep 2026</span>
+            </div>
+            <p class="text-[13.5px] text-mutedInk mt-0.5 leading-relaxed">Reflections from Lenny &amp; Friends Summit—rowing versus steering, taste, and expanding PM roles.</p>
+          </div>
+        </a>
+
+        <a href="https://manishkurse.substack.com/p/mapping-the-ai-economy-from-infrastructure" target="_blank" rel="noopener" class="brief-row group">
+          <div class="brief-badge text-mutedInk">
+            <span class="font-mono text-[11px]">03</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-serif text-[15.5px] font-semibold text-deskInk group-hover:text-terracotta transition-colors">Mapping the AI Economy – From Infrastructure to Applications</span>
+              <span class="brief-tag">Jan 2026</span>
+            </div>
+            <p class="text-[13.5px] text-mutedInk mt-0.5 leading-relaxed">A 9-layer macro framework for the agentic flywheel.</p>
+          </div>
+        </a>
+
+        <a href="https://manishkurse.substack.com/p/2025-reflections-building-ai-applications" target="_blank" rel="noopener" class="brief-row group">
+          <div class="brief-badge text-mutedInk">
+            <span class="font-mono text-[11px]">04</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-serif text-[15.5px] font-semibold text-deskInk group-hover:text-terracotta transition-colors">2025 Reflections: Building AI Applications</span>
+              <span class="brief-tag">Jan 2026</span>
+            </div>
+            <p class="text-[13.5px] text-mutedInk mt-0.5 leading-relaxed">Classical ML versus LLM systems, and the role of evals in production.</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="pt-1">
+        <a href="https://manishkurse.substack.com/" target="_blank" rel="noopener" class="font-mono text-[11.5px] text-terracotta underline decoration-dotted underline-offset-4 hover:opacity-80">
+          All posts on Substack ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="dotted-divider py-8 space-y-3">
+      <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 mb-2">
+        <h2 class="font-mono text-[12.5px] font-semibold uppercase tracking-[0.14em] text-deskInk">Education</h2>
+        <span class="text-[13px] text-mutedInk">· Engineering and computational modeling.</span>
+      </div>
+
+      <div class="space-y-1">
+        <div class="brief-row">
+          <div class="brief-badge text-deskInk font-mono text-[10px] font-semibold">USC</div>
+          <div class="min-w-0 flex-1">
+            <div class="font-serif text-[15.5px] font-semibold text-deskInk">University of Southern California</div>
+            <p class="text-[13.5px] text-mutedInk mt-0.5">PhD, Biomedical Engineering — computational modeling of biomechanical systems (<a href="https://valerolab.org/Papers/Kurse2012computational2.pdf" target="_blank" rel="noopener" class="underline decoration-dotted underline-offset-4 text-terracotta">dissertation ↗</a> · <a href="https://ieeexplore.ieee.org/abstract/document/6164249" target="_blank" rel="noopener" class="underline decoration-dotted underline-offset-4 text-terracotta">IEEE paper ↗</a>).</p>
+          </div>
+        </div>
+        <div class="brief-row">
+          <div class="brief-badge text-deskInk font-mono text-[10px] font-semibold">IIT</div>
+          <div class="min-w-0 flex-1">
+            <div class="font-serif text-[15.5px] font-semibold text-deskInk">IIT Madras</div>
+            <p class="text-[13.5px] text-mutedInk mt-0.5">B.Tech, Mechanical Engineering.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="dotted-divider py-8 space-y-3">
+      <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 mb-2">
+        <h2 class="font-mono text-[12.5px] font-semibold uppercase tracking-[0.14em] text-deskInk">Projects</h2>
+        <span class="text-[13px] text-mutedInk">· Weekend builds exploring agents, life systems, and playful ideas.</span>
+      </div>
+
+      <div class="space-y-1">
+        <div class="brief-row">
+          <div class="brief-badge text-deskInk">
+            <span class="font-mono text-[10px] font-semibold">SC</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-serif text-[15.5px] font-semibold text-deskInk">Speech Coach</span>
+              <span class="brief-tag">AI</span>
+            </div>
+            <p class="text-[13.5px] text-mutedInk mt-0.5 leading-relaxed">An AI communication coach that records short practice reps and gives direct feedback on structure, language, and delivery.</p>
+          </div>
+        </div>
+
+        <a href="https://manishkurse.substack.com/p/beyond-the-doc-building-my-personal" target="_blank" rel="noopener" class="brief-row group">
+          <div class="brief-badge text-deskInk">
+            <span class="font-mono text-[10px] font-semibold">OS</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-serif text-[15.5px] font-semibold text-deskInk group-hover:text-terracotta transition-colors">2026 Life OS ↗</span>
+              <span class="brief-tag">Next.js · Firebase</span>
+            </div>
+            <p class="text-[13.5px] text-mutedInk mt-0.5 leading-relaxed">Personal OKR dashboard integrated with Withings &amp; Fitbit APIs to track fitness, reading, and habits.</p>
+          </div>
+        </a>
+
+        <a href="https://mahabharat-game.vercel.app/" target="_blank" rel="noopener" class="brief-row group">
+          <div class="brief-badge text-deskInk">
+            <span class="font-mono text-[10px] font-semibold">TC</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-serif text-[15.5px] font-semibold text-deskInk group-hover:text-terracotta transition-colors">Mahabharata Trump Cards ↗</span>
+              <span class="brief-tag">Card Game</span>
+            </div>
+            <p class="text-[13.5px] text-mutedInk mt-0.5 leading-relaxed">Built for fun for my daughter to play with the computer when I'm not around—character pictures generated in Gemini Nano Banana.</p>
+          </div>
+        </a>
+
+        <a href="https://gita-explorer.vercel.app/" target="_blank" rel="noopener" class="brief-row group">
+          <div class="brief-badge text-deskInk">
+            <span class="font-mono text-[10px] font-semibold">BG</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-serif text-[15.5px] font-semibold text-deskInk group-hover:text-terracotta transition-colors">Bhagavad Gita Explorer ↗</span>
+              <span class="brief-tag">Reference</span>
+            </div>
+            <p class="text-[13.5px] text-mutedInk mt-0.5 leading-relaxed">Built for my own reference to explore the verses from this ancient Indian book.</p>
+          </div>
+        </a>
+
+        <a href="https://manishkurse.substack.com/p/my-year-with-personal-agents" target="_blank" rel="noopener" class="brief-row group">
+          <div class="brief-badge text-deskInk">
+            <span class="font-mono text-[10px] font-semibold">AI</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-serif text-[15.5px] font-semibold text-deskInk group-hover:text-terracotta transition-colors">Personal Multi-Agent Stack ↗</span>
+              <span class="brief-tag">Workflows</span>
+            </div>
+            <p class="text-[13.5px] text-mutedInk mt-0.5 leading-relaxed">Experiments with OpenClaw, Hermes Agent, and Meta Muse for personal use cases.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- BEYOND WORK -->
+    <div class="dotted-divider py-8 space-y-3">
+      <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 mb-2">
+        <h2 class="font-mono text-[12.5px] font-semibold uppercase tracking-[0.14em] text-deskInk">Beyond Work</h2>
+        <span class="text-[13px] text-mutedInk">· Family, nature, and analog tinkering.</span>
+      </div>
+
+      <p class="font-serif text-[14.5px] leading-[1.7] text-mutedInk">
+        Father to two amazing daughters. Outside of work, I enjoy building fun projects, sketching with color pencils and charcoal, vegetarian cooking and Ooni pizzas, growing fruits and vegetables in my garden patch, Bay Area trails, and Vipassana meditation.
+      </p>
+    </div>
+
+    <!-- Minimal Footer -->
+    <footer class="dotted-divider pt-6 flex items-center justify-between text-[11px] font-mono text-mutedInk">
+      <span>Manish Kurse</span>
+      <button type="button" onclick="setView('explore')" class="hover:text-terracotta transition-colors">
+        Explore the studio desk →
+      </button>
+    </footer>
+  </section>
+
+  <!-- Photo Gallery Lightbox -->
+  <div id="photo-lightbox" onclick="handleLightboxClick(event)" class="hidden fixed inset-0 z-[70] bg-[#140E0A]/92 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+    <button type="button" onclick="closeLightbox()" aria-label="Close photo" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full flex items-center justify-center bg-white/10 hover:bg-white/20 text-[#FAF7F2] border border-white/20 transition-colors">
+      <span class="text-2xl leading-none">&times;</span>
+    </button>
+
+    <div class="relative max-w-[92vw] max-h-[78vh] flex items-center justify-center">
+      <img id="lightbox-img" src="" alt="" class="max-w-[92vw] max-h-[78vh] object-contain rounded-xl shadow-2xl select-none" />
+    </div>
+
+    <div class="mt-4 flex items-center gap-4 text-[#FAF7F2]">
+      <button type="button" onclick="stepLightbox(-1)" aria-label="Previous photo" class="px-3 py-1.5 rounded-full font-mono text-[11px] bg-white/10 hover:bg-white/20 border border-white/20 transition-colors">‹ Prev</button>
+      <div class="text-center min-w-[140px]">
+        <div id="lightbox-caption" class="font-serif text-[15px] leading-snug"></div>
+        <div id="lightbox-counter" class="font-mono text-[10px] text-[#FAF7F2]/65 mt-0.5"></div>
+      </div>
+      <button type="button" onclick="stepLightbox(1)" aria-label="Next photo" class="px-3 py-1.5 rounded-full font-mono text-[11px] bg-white/10 hover:bg-white/20 border border-white/20 transition-colors">Next ›</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full text-[11px] font-mono bg-deskInk text-parchment shadow-lg whitespace-nowrap">
+    Bio copied!
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT: RESPONSIVE DESK LAYOUT, STATIONERY CARD & TOGGLES
+       ============================================================ -->
+  <script>
+    const SECTION_ORDER = ['about', 'writing', 'projects', 'work', 'roam', 'craft'];
+
+    const DESK_MEDIA = {
+      mobile: {
+        src: 'images/desk-mobile.jpeg',
+        aspect: 9 / 16,
+        pins: {
+          craft:    { top: 37, left: 77 },
+          roam:     { top: 46, left: 45 },
+          about:    { top: 60, left: 16 },
+          work:     { top: 63, left: 79 },
+          writing:  { top: 72, left: 22 },
+          projects: { top: 86, left: 50 },
+        }
+      },
+      desktop: {
+        src: 'images/desk-desktop.jpeg',
+        aspect: 16 / 9,
+        pins: {
+          craft:    { top: 40, left: 65 },
+          roam:     { top: 50, left: 45 },
+          about:    { top: 75, left: 15 },
+          work:     { top: 57, left: 82 },
+          writing:  { top: 84, left: 34 },
+          projects: { top: 88, left: 62 },
+        }
+      }
+    };
+
+    const TRAVEL_PHOTOS = [
+      { src: 'photos/Grindelwald.jpg', caption: 'Grindelwald, Switzerland' },
+      { src: 'photos/Interlaken.jpg', caption: 'Interlaken, Switzerland' },
+      { src: 'photos/Bryce_Canyon.jpg', caption: 'Bryce Canyon, Utah' },
+      { src: 'photos/Zion.jpg', caption: 'Zion, Utah' },
+      { src: 'photos/yellowstone.JPG', caption: 'Yellowstone, Wyoming' },
+      { src: 'photos/colorado.jpg', caption: 'Colorado' },
+      { src: 'photos/iguazu.jpg', caption: 'Iguazu Falls' },
+      { src: 'photos/bibury.jpg', caption: 'Bibury, Cotswolds' },
+      { src: 'photos/broadway.jpg', caption: 'Broadway Tower, Cotswolds' },
+      { src: 'photos/chedworth.jpg', caption: 'Chedworth, Cotswolds' },
+      { src: 'photos/coachem.jpg', caption: 'Cochem, Germany' },
+      { src: 'photos/coachem2.jpg', caption: 'Cochem Castle, Germany' },
+      { src: 'photos/heidelberg.jpg', caption: 'Heidelberg, Germany' },
+      { src: 'photos/dinant.jpg', caption: 'Dinant, Belgium' },
+      { src: 'photos/eiffel2.jpg', caption: 'Paris, France' },
+      { src: 'photos/karwar.jpg', caption: 'Karwar, India' },
+      { src: 'photos/montarey.jpg', caption: 'Monterey, California' },
+      { src: 'photos/pismo.jpg', caption: 'Pismo Beach, California' },
+      { src: 'photos/Turtle.jpg', caption: 'Hawaii' },
+    ];
+
+    const BAKING_PHOTOS = [
+      { src: 'photos/pizza.jpg', caption: 'Homemade Ooni Pizza' },
+      { src: 'photos/pizza_oven.jpg', caption: 'Ooni Pizza Oven' },
+    ];
+
+    const GARDEN_PHOTOS = [
+      { src: 'photos/rangpur_lime.jpg', caption: 'Rangpur Limes' },
+      { src: 'photos/patch.jpg', caption: 'Backyard Garden Patch' },
+      { src: 'photos/vegetable%20patch.jpg', caption: 'Vegetable Patch' },
+    ];
+
+    const ART_PHOTOS = [
+      { src: 'photos/my_art_los_altos_downtown_art_festival.jpg', caption: 'Los Altos Downtown Art Festival' },
+      { src: 'photos/art_crow.jpg', caption: 'Crow · Charcoal' },
+      { src: 'photos/art_horse.jpg', caption: 'Horse · Pastel' },
+      { src: 'photos/art_kangaroo.jpg', caption: 'Kangaroo · Colored Pencil' },
+    ];
+
+    const MEDITATION_PHOTOS = [
+      { src: 'photos/drala_meditation.jpg', caption: 'Drala Mountain Center, Colorado' },
+    ];
+
+    const PHOTO_GALLERIES = {
+      travel: TRAVEL_PHOTOS,
+      meditation: MEDITATION_PHOTOS,
+      baking: BAKING_PHOTOS,
+      garden: GARDEN_PHOTOS,
+      art: ART_PHOTOS,
+    };
+
+    function renderPhotoGrid(galleryKey, colsClass) {
+      const list = PHOTO_GALLERIES[galleryKey] || [];
+      return `
+        <div class="grid ${colsClass} gap-2.5">
+          ${list.map((p, idx) => `
+            <button type="button" onclick="openLightbox('${galleryKey}', ${idx})" class="group relative overflow-hidden rounded-xl border border-dotted border-dottedBorder bg-[#EFEAE1] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">
+              <div class="aspect-[4/3] w-full overflow-hidden">
+                <img src="${p.src}" alt="${p.caption}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              </div>
+              <div class="px-2.5 py-1.5 bg-white/90 font-mono text-[10px] text-deskInk truncate">${p.caption}</div>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    const SHEET_CONTENT = {
+      about: {
+        title: 'About Me',
+        html: `
+          <div class="space-y-4 font-serif text-[15px] leading-[1.7] text-deskInk">
+            <p>
+              I am a product leader and I enjoy building accurate, trustworthy agentic applications for critical user problems. I have 14 years of industry experience, 11 of them building machine learning and artificial intelligence systems across use cases and domains.
+            </p>
+            <p>
+              I am currently a Staff Product Manager at <strong>Stripe</strong>, helping users and their agents onboard and set up their businesses on Stripe. Prior to this, I was a Director of Product at <strong>Expedia</strong> leading search experience for hotel and vacation rental search. And before that, 8 years at <strong>Google</strong>: first as a data scientist, and later as a product manager in Cloud AI and then in Ads. My focus through this journey has been applied machine learning, and now agentic AI.
+            </p>
+            <p>
+              I trained as a biomedical engineer (PhD, <strong>USC</strong>) in computational modeling of biomechanical systems, and worked for 3 years at <strong>Boston Scientific Neuromodulation</strong> building MRI-conditional spinal cord and deep brain neurostimulators.
+            </p>
+            <div class="dotted-divider pt-4">
+              <p class="text-mutedInk">
+                My interests outside of work range from building fun projects to sketching and cooking to being in nature. I am a father to two amazing daughters and love spending time with my family.
+              </p>
+            </div>
+            <div class="dotted-card p-4 sm:p-5 space-y-3">
+              <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta">Interests</div>
+              <ul class="list-disc pl-4 space-y-2 text-[13.5px] leading-[1.6] text-mutedInk marker:text-terracotta">
+                <li><strong class="text-deskInk">Agentic systems and evals:</strong> building agentic systems that are accurate and can be trusted by humans.</li>
+                <li><strong class="text-deskInk">Data science:</strong> the stories that data tells us whether it is patterns in conversion funnels or my own fitness metrics.</li>
+                <li><strong class="text-deskInk">Craft and beauty:</strong> working at Stripe taught me to appreciate things built with deep care and aesthetics.</li>
+                <li><strong class="text-deskInk">Biomedical engineering:</strong> this is where my career journey began. I have deep respect for technological solutions that can help people live happier and healthier lives.</li>
+                <li><strong class="text-deskInk">Wellness and spirituality:</strong> from understanding my own body to practicing Vipassana to following a vegetarian diet.</li>
+                <li><strong class="text-deskInk">Nature and the outdoors:</strong> the ocean, the mountains, the forest, the desert. This is where I find peace and spirituality.</li>
+                <li><strong class="text-deskInk">History, culture and mythology:</strong> I find it fascinating to think of the world before us – the journey of humans and stories that have passed across generations – from the Mahabharata to the rise of technology.</li>
+                <li><strong class="text-deskInk">Growing and cooking:</strong> there is something satisfying about nurturing growth with care in the garden and reaping the fruits of that effort, and cooking is like art that offers immediate benefits.</li>
+              </ul>
+            </div>
+            <div class="pt-1 flex flex-wrap items-center gap-2">
+              <a href="https://www.linkedin.com/in/manishkurse" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono text-[11px] border border-dotted border-dottedBorder text-deskInk bg-white/80 hover:border-terracotta hover:text-terracotta transition-colors">LinkedIn ↗</a>
+              <a href="https://manishkurse.substack.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono text-[11px] border border-dotted border-dottedBorder text-deskInk bg-white/80 hover:border-terracotta hover:text-terracotta transition-colors">Substack ↗</a>
+              <a href="https://github.com/manishkurse" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono text-[11px] border border-dotted border-dottedBorder text-deskInk bg-white/80 hover:border-terracotta hover:text-terracotta transition-colors">GitHub ↗</a>
+            </div>
+          </div>
+        `
+      },
+      writing: {
+        title: 'Writing',
+        html: `
+          <p class="text-[13.5px]">
+            Essays on building products that use AI, building with AI tools, and personal systems on
+            <a href="https://manishkurse.substack.com/" target="_blank" rel="noopener" class="underline underline-offset-4 text-terracotta">Substack</a>.
+          </p>
+          <div class="space-y-3 pt-1">
+            <a href="https://manishkurse.substack.com/p/my-year-with-personal-agents" target="_blank" rel="noopener" class="dotted-card block p-4">
+              <div class="flex justify-between items-baseline gap-3">
+                <strong class="font-serif text-[15.5px] text-deskInk">My year with personal agents</strong>
+                <span class="font-mono text-[10px] text-terracotta shrink-0">Dec 2026</span>
+              </div>
+              <p class="text-[12.5px] text-mutedInk mt-1 leading-relaxed">After months of self-hosting OpenClaw and Hermes agents, I moved to Muse in September—reflections on living with personal agents and what could make them sticky.</p>
+            </a>
+            <a href="https://manishkurse.substack.com/p/the-pm-role-has-not-changed-but-also" target="_blank" rel="noopener" class="dotted-card block p-4">
+              <div class="flex justify-between items-baseline gap-3">
+                <strong class="font-serif text-[15.5px] text-deskInk">The PM role has not changed, but also has</strong>
+                <span class="font-mono text-[10px] text-mutedInk shrink-0">Sep 2026</span>
+              </div>
+              <p class="text-[12.5px] text-mutedInk mt-1 leading-relaxed">Reflections from Lenny &amp; Friends Summit on the craft and the role—rowing versus steering, taste, and expanding PM roles.</p>
+            </a>
+            <a href="https://manishkurse.substack.com/p/mapping-the-ai-economy-from-infrastructure" target="_blank" rel="noopener" class="dotted-card block p-4">
+              <div class="flex justify-between items-baseline gap-3">
+                <strong class="font-serif text-[15.5px] text-deskInk">Mapping the AI Economy – From Infrastructure to Applications</strong>
+                <span class="font-mono text-[10px] text-mutedInk shrink-0">Jan 2026</span>
+              </div>
+              <p class="text-[12.5px] text-mutedInk mt-1 leading-relaxed">A 9-layer macro framework for the agentic flywheel—from infrastructure to applications.</p>
+            </a>
+            <a href="https://manishkurse.substack.com/p/2025-reflections-building-ai-applications" target="_blank" rel="noopener" class="dotted-card block p-4">
+              <div class="flex justify-between items-baseline gap-3">
+                <strong class="font-serif text-[15.5px] text-deskInk">2025 Reflections: Building AI Applications</strong>
+                <span class="font-mono text-[10px] text-mutedInk shrink-0">Jan 2026</span>
+              </div>
+              <p class="text-[12.5px] text-mutedInk mt-1 leading-relaxed">Lessons from building AI applications—classical ML versus LLM systems, and the role of evals.</p>
+            </a>
+          </div>
+          <div class="pt-2">
+            <a href="https://manishkurse.substack.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-mono text-[11px] border border-dotted border-dottedBorder text-deskInk bg-white/80 hover:border-terracotta hover:text-terracotta transition-colors">
+              Read more on Substack ↗
+            </a>
+          </div>
+        `
+      },
+      projects: {
+        title: 'Projects',
+        html: `
+          <p class="text-[13.5px]">Small builds on evenings and weekends to test new tools firsthand and bring playful ideas to life.</p>
+          <div class="space-y-3 pt-1">
+            <div class="dotted-card p-4">
+              <div class="flex justify-between items-baseline gap-2">
+                <strong class="font-serif text-[16px] text-deskInk">Speech Coach</strong>
+                <span class="font-mono text-[10px] text-terracotta shrink-0">AI</span>
+              </div>
+              <p class="text-[12.5px] text-mutedInk mt-1 leading-relaxed">An AI communication coach that records short practice reps and gives direct feedback on structure, language, and delivery.</p>
+            </div>
+            <a href="https://manishkurse.substack.com/p/beyond-the-doc-building-my-personal" target="_blank" rel="noopener" class="dotted-card block p-4">
+              <div class="flex justify-between items-baseline gap-2">
+                <strong class="font-serif text-[16px] text-deskInk">2026 Life OS</strong>
+                <span class="font-mono text-[10px] text-terracotta shrink-0">Next.js · Firebase · Substack ↗</span>
+              </div>
+              <p class="text-[12.5px] text-mutedInk mt-1">Personal OKR dashboard integrated with Withings &amp; Fitbit APIs to track fitness, reading, and habits.</p>
+            </a>
+            <a href="https://mahabharat-game.vercel.app/" target="_blank" rel="noopener" class="dotted-card block p-4">
+              <div class="flex justify-between items-baseline gap-2">
+                <strong class="font-serif text-[16px] text-deskInk">Mahabharata Trump Cards</strong>
+                <span class="font-mono text-[10px] text-terracotta shrink-0">Card Game · Play ↗</span>
+              </div>
+              <p class="text-[12.5px] text-mutedInk mt-1">Built for fun for my daughter to play with the computer when I'm not around. I enjoyed generating the character pictures in Gemini Nano Banana.</p>
+            </a>
+            <a href="https://gita-explorer.vercel.app/" target="_blank" rel="noopener" class="dotted-card block p-4">
+              <div class="flex justify-between items-baseline gap-2">
+                <strong class="font-serif text-[16px] text-deskInk">Bhagavad Gita Explorer</strong>
+                <span class="font-mono text-[10px] text-terracotta shrink-0">Reference · Open ↗</span>
+              </div>
+              <p class="text-[12.5px] text-mutedInk mt-1">Built for my own reference to explore the verses from this ancient Indian book.</p>
+            </a>
+            <a href="https://manishkurse.substack.com/p/my-year-with-personal-agents" target="_blank" rel="noopener" class="dotted-card block p-4">
+              <div class="flex justify-between items-baseline gap-2">
+                <strong class="font-serif text-[16px] text-deskInk">Personal Multi-Agent Stack</strong>
+                <span class="font-mono text-[10px] text-terracotta shrink-0">Workflows · Substack ↗</span>
+              </div>
+              <p class="text-[12.5px] text-mutedInk mt-1">Experiments with OpenClaw, Hermes Agent, and Meta Muse for personal use cases.</p>
+            </a>
+          </div>
+        `
+      },
+      work: {
+        title: 'Work & Career',
+        html: `
+          <div class="space-y-4">
+            <!-- Stripe -->
+            <div class="dotted-card p-4 sm:p-5 space-y-4">
+              <div class="flex justify-between items-baseline gap-2">
+                <strong class="font-serif text-[17px] text-deskInk">Stripe</strong>
+                <span class="font-mono text-[10px] text-terracotta shrink-0">2024–Present</span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap justify-between items-baseline gap-x-2 gap-y-0.5">
+                  <span class="font-mono text-[11px] font-medium text-deskInk">Staff Product Manager, Growth</span>
+                  <span class="font-mono text-[10px] text-terracotta">Nov 2025 to now</span>
+                </div>
+                <ul class="list-disc pl-4 space-y-1.5 text-[13px] leading-[1.6] text-mutedInk marker:text-terracotta">
+                  <li>Shipped an <strong class="text-deskInk">implementation planner as an MCP tool and in the CLI</strong>: an agentic system that reasons over a user's business context to select the right Stripe products and generate implementation guidance.</li>
+                  <li>Led the effort to <strong class="text-deskInk">steer AI coding agents</strong> to the right integrations through proactive guidance in plugins and hard steering.</li>
+                  <li>Led <strong class="text-deskInk">evals for agentic onboarding</strong>—defining representative scenarios, quality rubrics, and failure mode deep dives—and co-authored the public release at <a href="https://stripe.dev/evals" target="_blank" rel="noopener" class="underline underline-offset-4 text-terracotta">stripe.dev/evals</a> and the <a href="https://stripe.dev/blog/stripe-integration-evals-methodology" target="_blank" rel="noopener" class="underline underline-offset-4 text-terracotta">methodology blog post ↗</a>.</li>
+                </ul>
+                <div class="pt-1.5">
+                  <a href="https://www.youtube.com/watch?v=LIf-tcDqpqg&t=17s" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[10.5px] border border-dotted border-dottedBorder text-deskInk bg-white/85 hover:border-terracotta hover:text-terracotta transition-colors">
+                    <span>▶</span>
+                    <span>Watch interview on agent setup, plugins &amp; implementation planner ↗</span>
+                  </a>
+                </div>
+              </div>
+              <div class="dotted-divider pt-3.5 space-y-1.5">
+                <div class="flex flex-wrap justify-between items-baseline gap-x-2 gap-y-0.5">
+                  <span class="font-mono text-[11px] font-medium text-deskInk">Staff Product Manager, Applied AI and Foundations</span>
+                  <span class="font-mono text-[10px] text-mutedInk">2024 to 2025</span>
+                </div>
+                <p class="text-[13px] leading-[1.65] text-mutedInk">
+                  Improved LLM-based merchant supportability reviews, with <strong class="text-deskInk">$6M+ operational cost savings</strong>. Built an <strong class="text-deskInk">agentic service generating merchant insights</strong> from external data, to power several growth, risk, and operational workflows.
+                </p>
+              </div>
+            </div>
+
+            <!-- Expedia Group -->
+            <div class="dotted-card p-4 sm:p-5 space-y-1.5">
+              <div class="flex justify-between items-baseline gap-2">
+                <strong class="font-serif text-[17px] text-deskInk">Expedia Group</strong>
+                <span class="font-mono text-[10px] text-mutedInk shrink-0">Aug 2023 to Aug 2024</span>
+              </div>
+              <div class="font-mono text-[11px] font-medium text-deskInk">Director of Product Management, Search Experience</div>
+              <p class="text-[13px] leading-[1.65] text-mutedInk">
+                Owned hotel and vacation rental search across <strong class="text-deskInk">Expedia, Hotels.com, and Vrbo</strong>, driving <strong class="text-deskInk">$20M+ incremental ARR</strong> in 12 months. Defined search strategy. Hired, coached, and managed <strong class="text-deskInk">5 senior PMs</strong>.
+              </p>
+            </div>
+
+            <!-- Google -->
+            <div class="dotted-card p-4 sm:p-5 space-y-4">
+              <div class="flex justify-between items-baseline gap-2">
+                <strong class="font-serif text-[17px] text-deskInk">Google</strong>
+                <span class="font-mono text-[10px] text-mutedInk shrink-0">2015–2023</span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap justify-between items-baseline gap-x-2 gap-y-0.5">
+                  <span class="font-mono text-[11px] font-medium text-deskInk">Senior Product Manager, Google Ads</span>
+                  <span class="font-mono text-[10px] text-mutedInk">2021 to 2023 (promoted to L6 in Nov 2022)</span>
+                </div>
+                <p class="text-[13px] leading-[1.65] text-mutedInk">
+                  Launched ML-powered new customer acquisition automation and scaled it to <strong class="text-deskInk">$1B+ ARR</strong>. Simplified the audience expansion portfolio, including sunsetting legacy solutions. Led ML modeling and product strategy for <strong class="text-deskInk">YouTube Shorts ads</strong> monetization and engagement.
+                </p>
+              </div>
+              <div class="dotted-divider pt-3.5 space-y-1.5">
+                <div class="flex flex-wrap justify-between items-baseline gap-x-2 gap-y-0.5">
+                  <span class="font-mono text-[11px] font-medium text-deskInk">Product Manager, Google Cloud AI</span>
+                  <span class="font-mono text-[10px] text-mutedInk">2019 to 2021</span>
+                </div>
+                <p class="text-[13px] leading-[1.65] text-mutedInk">
+                  Created and launched the <strong class="text-deskInk">demand forecasting capability in Google Cloud Vertex</strong>, using deep learning time series forecasting, leading to <strong class="text-deskInk">$10M+ in revenue</strong> through enterprise deals with initial retail customers.
+                </p>
+              </div>
+              <div class="dotted-divider pt-3.5 space-y-1.5">
+                <div class="flex flex-wrap justify-between items-baseline gap-x-2 gap-y-0.5">
+                  <span class="font-mono text-[11px] font-medium text-deskInk">Machine Learning Solutions Consultant, Google Cloud Professional Services</span>
+                  <span class="font-mono text-[10px] text-mutedInk">2017 to 2019</span>
+                </div>
+                <p class="text-[13px] leading-[1.65] text-mutedInk">
+                  Helped enterprise customers <strong class="text-deskInk">design and deploy ML solutions on Google Cloud</strong>, translating business problems into data, modeling, and implementation plans.
+                </p>
+              </div>
+              <div class="dotted-divider pt-3.5 space-y-1.5">
+                <div class="flex flex-wrap justify-between items-baseline gap-x-2 gap-y-0.5">
+                  <span class="font-mono text-[11px] font-medium text-deskInk">Data Scientist, Google Workspace</span>
+                  <span class="font-mono text-[10px] text-mutedInk">2015 to 2017</span>
+                </div>
+                <p class="text-[13px] leading-[1.65] text-mutedInk">
+                  Built <strong class="text-deskInk">ML solutions to optimize marketing spend</strong>.
+                </p>
+              </div>
+            </div>
+
+            <!-- Boston Scientific -->
+            <div class="dotted-card p-4 sm:p-5 space-y-1.5">
+              <div class="flex justify-between items-baseline gap-2">
+                <strong class="font-serif text-[17px] text-deskInk">Boston Scientific</strong>
+                <span class="font-mono text-[10px] text-mutedInk shrink-0">2012 to 2015</span>
+              </div>
+              <div class="font-mono text-[11px] font-medium text-deskInk">Senior Biomedical Engineer, R&amp;D</div>
+              <p class="text-[13px] leading-[1.65] text-mutedInk">
+                Key contributor to the launch of two <strong class="text-deskInk">ImageReady MRI-conditional spinal cord stimulation systems</strong>. Led a GLP preclinical study and engineering testing (RF experimentation, simulations, cadaver studies) submitted to the <strong class="text-deskInk">FDA and other regulators</strong>, and joined agency conversations that led to approval.
+              </p>
+            </div>
+          </div>
+        `
+      },
+      roam: {
+        title: 'Roam & Breathe',
+        html: `
+          <p class="font-serif italic text-[15px] text-deskInk leading-relaxed">
+            Nature is where I slow down and reset—from local Peninsula trails and Vipassana retreats to quiet corners around the world.
+          </p>
+          <div class="space-y-3 pt-1">
+            <div class="dotted-card p-4 space-y-3">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta mb-1">Meditation</div>
+                <p class="text-[13px] leading-[1.65] text-mutedInk">
+                  I have had exposure to several forms of meditation over the years—from growing up in India, to <a href="https://www.artofliving.org/" target="_blank" rel="noopener" class="underline underline-offset-4 text-terracotta">Art of Living</a> during my PhD. In 2021, I attended a retreat at <a href="https://www.dralamountain.org/" target="_blank" rel="noopener" class="underline underline-offset-4 text-terracotta">Drala Mountain Center</a> (Shambhala Mountain Center back then) in Colorado, and then a 10-day silent <a href="https://www.dhamma.org/" target="_blank" rel="noopener" class="underline underline-offset-4 text-terracotta">Vipassana</a> course at the Dhamma Setu Vipassana Meditation Center in Chennai in 2022. Vipassana is a practice that I continue today, though not as regularly as I wish to.
+                </p>
+              </div>
+              <div class="max-w-[260px]">
+                ${renderPhotoGrid('meditation', 'grid-cols-1')}
+              </div>
+            </div>
+            <div class="dotted-card p-4">
+              <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta mb-1">Trails</div>
+              <p class="text-[13px] leading-[1.65] text-mutedInk">
+                I enjoy hiking in the trails around the Bay Area on foot and on my gravel bike. Some of my favorite trails are in <strong>Rancho San Antonio</strong>, <strong>Windy Hill</strong>, <strong>Purisima Creek</strong>, and <strong>Half Moon Bay Coastal Trail</strong>.
+              </p>
+            </div>
+            <div class="dotted-card p-4">
+              <div class="flex justify-between items-baseline gap-2 mb-1">
+                <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta">Veggie Hikers</div>
+                <span class="font-mono text-[10px] text-mutedInk">2008–2010</span>
+              </div>
+              <p class="text-[13px] leading-[1.65] text-mutedInk">
+                I led a hiking Meetup group called the <strong>Greater LA Veggie Hikers</strong>, bringing together two of my interests – hiking and camping in the outdoors and vegetarian food. I organized several local hikes in the Los Angeles area, along with camping trips and social events, building the community from 90 to 990 members over 2 years.
+              </p>
+            </div>
+            <div class="dotted-card p-4">
+              <div class="flex justify-between items-baseline gap-2 mb-1">
+                <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta">Places &amp; Photos</div>
+                <button type="button" onclick="scrollToCardSection('roam-gallery')" class="font-mono text-[10.5px] text-terracotta underline decoration-dotted underline-offset-4 hover:opacity-80">
+                  See gallery (${TRAVEL_PHOTOS.length}) ↓
+                </button>
+              </div>
+              <p class="text-[13px] leading-[1.65] text-mutedInk">
+                I love to travel with my family and experience nature, new cultures, and architecture. Below are some photos from our trips from the US to Europe to India.
+              </p>
+            </div>
+          </div>
+
+          <!-- Embedded Travel Photo Gallery -->
+          <div id="roam-gallery" class="dotted-divider pt-5 mt-5 space-y-3">
+            <div class="flex items-baseline justify-between gap-2">
+              <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-deskInk font-semibold">Photo Gallery</div>
+              <span class="font-mono text-[10px] text-mutedInk">Tap any photo to expand</span>
+            </div>
+            ${renderPhotoGrid('travel', 'grid-cols-2 sm:grid-cols-3')}
+            <div class="pt-1 text-right">
+              <button type="button" onclick="scrollToCardTop()" class="font-mono text-[10.5px] text-mutedInk hover:text-terracotta transition-colors">
+                ↑ Back to top
+              </button>
+            </div>
+          </div>
+        `
+      },
+      craft: {
+        title: 'Tinkering',
+        html: `
+          <p class="text-[13.5px]">Analog experiments away from the laptop—trying new doughs, dishes, plants, and sketches.</p>
+          <div class="space-y-3 pt-1">
+            <div class="dotted-card p-4 space-y-3">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta mb-1">Baking, Cooking, Coffee</div>
+                <p class="text-[13px] leading-[1.65] text-mutedInk">I enjoy making homemade vegetarian pizzas in the Ooni, cooking Indian comfort food, and pulling morning espressos.</p>
+              </div>
+              ${renderPhotoGrid('baking', 'grid-cols-2')}
+            </div>
+            <div class="dotted-card p-4 space-y-3">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta mb-1">Fruits and Vegetables</div>
+                <p class="text-[13px] leading-[1.65] text-mutedInk">There is a simple pleasure in nurturing and watching plants grow. I grow citrus, peach, tomatoes, and vegetables in my patch.</p>
+              </div>
+              ${renderPhotoGrid('garden', 'grid-cols-3')}
+            </div>
+            <div class="dotted-card p-4 space-y-3">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta mb-1">Sketching</div>
+                <p class="text-[13px] leading-[1.65] text-mutedInk">I like to sketch on paper for joy mostly with pencils. These days, it is with my two girls.</p>
+              </div>
+              ${renderPhotoGrid('art', 'grid-cols-2 sm:grid-cols-4')}
+            </div>
+          </div>
+        `
+      }
+    };
+
+    let activeMediaMode = null;
+    let activeSectionKey = null;
+
+    function layoutDesk() {
+      const stage = document.getElementById('desk-stage');
+      const canvas = document.getElementById('desk-canvas');
+      const img = document.getElementById('desk-photo-el');
+      if (!stage || !canvas || !img) return;
+
+      const stageW = stage.clientWidth;
+      const stageH = stage.clientHeight;
+      if (!stageW || !stageH) return;
+
+      const mode = stageH > stageW ? 'mobile' : 'desktop';
+      const config = DESK_MEDIA[mode];
+
+      if (activeMediaMode !== mode) {
+        activeMediaMode = mode;
+        img.src = config.src;
+      }
+
+      const stageRatio = stageW / stageH;
+      let canvasW, canvasH;
+      if (stageRatio > config.aspect) {
+        canvasW = stageW;
+        canvasH = stageW / config.aspect;
+      } else {
+        canvasH = stageH;
+        canvasW = stageH * config.aspect;
+      }
+
+      canvas.style.width = `${canvasW}px`;
+      canvas.style.height = `${canvasH}px`;
+
+      const cropX = (canvasW - stageW) / 2;
+      const cropY = (canvasH - stageH) / 2;
+
+      document.querySelectorAll('[data-pin]').forEach((pin) => {
+        const key = pin.getAttribute('data-pin');
+        const coords = config.pins[key];
+        if (!coords) return;
+
+        const rawX = (coords.left / 100) * canvasW;
+        const rawY = (coords.top / 100) * canvasH;
+        const halfW = (pin.offsetWidth || 96) / 2;
+        const halfH = (pin.offsetHeight || 28) / 2;
+
+        const minX = cropX + halfW + 10;
+        const maxX = canvasW - cropX - halfW - 10;
+        const minY = cropY + halfH + 44;
+        const maxY = canvasH - cropY - halfH - 56;
+
+        const clampedX = minX <= maxX ? Math.min(Math.max(rawX, minX), maxX) : rawX;
+        const clampedY = minY <= maxY ? Math.min(Math.max(rawY, minY), maxY) : rawY;
+
+        pin.style.left = `${(clampedX / canvasW) * 100}%`;
+        pin.style.top = `${(clampedY / canvasH) * 100}%`;
+      });
+    }
+
+    function setView(view, skipHash) {
+      const explore = document.getElementById('view-explore');
+      const brief = document.getElementById('view-brief');
+      const tabExplore = document.getElementById('tab-explore');
+      const tabBrief = document.getElementById('tab-brief');
+
+      closeSheet(true);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      const setActive = (btn, active) => {
+        if (!btn) return;
+        btn.style.backgroundColor = active ? '#2C241E' : 'transparent';
+        btn.style.color = active ? '#FAF7F2' : '#57483B';
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      };
+
+      if (view === 'brief') {
+        explore.classList.add('hidden');
+        brief.classList.remove('hidden');
+        setActive(tabExplore, false);
+        setActive(tabBrief, true);
+        if (!skipHash && window.location.hash !== '#brief') {
+          history.replaceState(null, '', '#brief');
+        }
+      } else {
+        brief.classList.add('hidden');
+        explore.classList.remove('hidden');
+        setActive(tabExplore, true);
+        setActive(tabBrief, false);
+        if (!skipHash && window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        requestAnimationFrame(layoutDesk);
+      }
+    }
+
+    function openSheet(key, skipHash) {
+      const data = SHEET_CONTENT[key];
+      if (!data) return;
+      activeSectionKey = key;
+
+      document.getElementById('sheet-title').textContent = data.title;
+      const body = document.getElementById('sheet-body');
+      body.innerHTML = data.html;
+      body.scrollTop = 0;
+
+      const shell = document.getElementById('modal-shell');
+      shell.classList.add('is-open');
+      shell.setAttribute('aria-hidden', 'false');
+
+      const hint = document.getElementById('desk-hint');
+      if (hint) hint.classList.add('opacity-0');
+
+      syncActiveIndicators(key);
+      if (!skipHash && window.location.hash !== `#${key}`) {
+        history.pushState(null, '', `#${key}`);
+      }
+    }
+
+    function closeSheet(skipHash) {
+      closeLightbox();
+      const wasOpen = Boolean(activeSectionKey);
+      activeSectionKey = null;
+      const shell = document.getElementById('modal-shell');
+      if (shell) {
+        shell.classList.remove('is-open');
+        shell.setAttribute('aria-hidden', 'true');
+      }
+      const hint = document.getElementById('desk-hint');
+      if (hint) hint.classList.remove('opacity-0');
+
+      syncActiveIndicators(null);
+      if (!skipHash && wasOpen && window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+
+    function scrollToCardSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function scrollToCardTop() {
+      const body = document.getElementById('sheet-body');
+      if (body) body.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Photo Lightbox controls
+    let lightboxGallery = null;
+    let lightboxIndex = 0;
+
+    function openLightbox(galleryKey, index) {
+      const list = PHOTO_GALLERIES[galleryKey];
+      if (!list || !list.length) return;
+      lightboxGallery = galleryKey;
+      lightboxIndex = (index + list.length) % list.length;
+      renderLightbox();
+      document.getElementById('photo-lightbox').classList.remove('hidden');
+    }
+
+    function renderLightbox() {
+      const list = PHOTO_GALLERIES[lightboxGallery] || [];
+      const item = list[lightboxIndex];
+      if (!item) return;
+      const img = document.getElementById('lightbox-img');
+      img.src = item.src;
+      img.alt = item.caption;
+      document.getElementById('lightbox-caption').textContent = item.caption;
+      document.getElementById('lightbox-counter').textContent = `${lightboxIndex + 1} / ${list.length}`;
+    }
+
+    function stepLightbox(delta) {
+      if (!lightboxGallery) return;
+      const list = PHOTO_GALLERIES[lightboxGallery] || [];
+      lightboxIndex = (lightboxIndex + delta + list.length) % list.length;
+      renderLightbox();
+    }
+
+    function closeLightbox() {
+      lightboxGallery = null;
+      const lb = document.getElementById('photo-lightbox');
+      if (lb) lb.classList.add('hidden');
+    }
+
+    function handleLightboxClick(event) {
+      if (event.target.id === 'photo-lightbox') closeLightbox();
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target.id === 'modal-shell') {
+        closeSheet();
+      }
+    }
+
+    function stepSheet(delta) {
+      if (!activeSectionKey) return;
+      const idx = SECTION_ORDER.indexOf(activeSectionKey);
+      const nextIdx = (idx + delta + SECTION_ORDER.length) % SECTION_ORDER.length;
+      openSheet(SECTION_ORDER[nextIdx]);
+    }
+
+    function syncActiveIndicators(activeKey) {
+      document.querySelectorAll('[data-pin]').forEach((pin) => {
+        pin.classList.toggle('is-active', pin.getAttribute('data-pin') === activeKey);
+      });
+      document.querySelectorAll('[data-nav-key]').forEach((pill) => {
+        const isCurrent = pill.getAttribute('data-nav-key') === activeKey;
+        pill.style.backgroundColor = isCurrent ? '#2C241E' : 'rgba(255, 255, 255, 0.72)';
+        pill.style.color = isCurrent ? '#FAF7F2' : '#6E5D4F';
+        pill.style.borderColor = isCurrent ? '#2C241E' : '#C8B8A6';
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (lightboxGallery) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        return;
+      }
+      if (e.key === 'Escape' && activeSectionKey) closeSheet();
+      if (e.key === 'ArrowRight' && activeSectionKey) stepSheet(1);
+      if (e.key === 'ArrowLeft' && activeSectionKey) stepSheet(-1);
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
+    }
+
+    function toggleBriefWork() {
+      const more = document.getElementById('brief-work-more');
+      const label = document.getElementById('brief-work-toggle-label');
+      const chevron = document.getElementById('brief-work-chevron');
+      if (!more) return;
+      const isHidden = more.classList.toggle('hidden');
+      if (label) label.textContent = isHidden ? 'Show earlier roles' : 'Show fewer roles';
+      if (chevron) chevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+
+    function copySummary() {
+      const text = `Manish Kurse — Staff Product Manager at Stripe (ex-Expedia, Google, Boston Scientific). 14 years of industry experience, 11 building ML and AI systems. PhD in Biomedical Engineering (USC). Building accurate, trustworthy agentic applications for critical user problems · manishkurse.com`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast('Bio copied!'),
+          () => fallbackCopy(text)
+        );
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Bio copied!');
+    }
+
+    function applyRouteFromHash() {
+      const hash = window.location.hash.replace(/^#/, '');
+      if (hash === 'brief') {
+        setView('brief', true);
+      } else if (SHEET_CONTENT[hash]) {
+        setView('explore', true);
+        openSheet(hash, true);
+      } else {
+        setView('explore', true);
+      }
+    }
+
+    window.addEventListener('hashchange', applyRouteFromHash);
+
+    // Initialize
+    applyRouteFromHash();
+    layoutDesk();
+
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(layoutDesk).observe(document.getElementById('desk-stage'));
+    } else {
+      window.addEventListener('resize', layoutDesk);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(layoutDesk);
+    }
+  </script>
+</body>
+</html>
